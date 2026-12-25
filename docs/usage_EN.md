@@ -34,6 +34,14 @@ Side chats stay out of the sidebar list and search results from creation, withou
 
 Hidden side chats remain runnable. Reopen them from the recently closed entries in `/side`; use **Save as session** to keep a visible copy in the list. This does not recover deleted sessions or undo existing legacy archives. Historical 0.6.5 Releases retain their archive-based behavior; see the [compatibility policy](compatibility_EN.md).
 
+### Completion reminders
+
+When a side chat finishes normally and its result has not been acknowledged yet, a matching green dot appears at the **right end** of its source session's row and next to the **Side** entry in the conversation header. Both surfaces read the same state and always agree. Click either one to open (or reopen) that side chat and mark it read; both dots clear together. With several finished side chats on one source session, each click clears the most recent one.
+
+Only a normal completion lights: failed, cancelled, or archived side chats stay quiet, and so does a side chat whose source session is archived. A running side chat shows only its running state. The dot at the row's **left** end remains DSH's own main-conversation unread state and is not changed here.
+
+On a hover-capable device, moving over the row makes the host swap the trailing time and dot for the row's action buttons; the same dot then appears in that action strip (after the `…` button and before Archive) and can be clicked directly. Touch devices have no hover state, so the trailing dot can be tapped directly; moving the pointer away restores it.
+
 ## Select and annotate
 
 On DSH 0.3.x, the Sidenote toolbar offers **Quote**, **Add to conversation**, and **Ask in side chat** in the main conversation. Quote inserts a native quote block into the source conversation's composer, where you can add your question. Add to conversation opens the annotation editor so you can write notes for individual passages and send them together. Main and side chats share the same toolbar, annotation editor, and previews.

@@ -315,7 +315,7 @@ else
 fi
 specs+=(native-service.e2e.ts)
 if [ -n "$SMOKE" ]; then specs+=(cache-prefix.e2e.ts visibility.e2e.ts document-quotes.e2e.ts); fi
-specs=(header-style.e2e.ts "${specs[@]}")
+specs=(header-style.e2e.ts completion-dot.e2e.ts "${specs[@]}")
 if [ -z "$SMOKE" ]; then specs+=(cache-prefix.e2e.ts cache-handoff.e2e.ts copy-session-id.e2e.ts); fi
 DSH_E2E_URL="$URL" DSH_E2E_WORKSPACE="$WORKSPACE_DIR" DSH_E2E_SEED_SESSION="$SEED_SESSION_ID" DSH_E2E_HOME="$DSH_HOME" \
 DSH_E2E_HOST_COMMAND="$DSH_CMD" DSH_E2E_SERVER_PID_FILE="$SCRATCH/server.pid" DSH_E2E_SERVER_LOG="$WEB_LOG" \
