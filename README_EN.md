@@ -74,7 +74,9 @@ When a side chat finishes normally and its result has not been acknowledged yet:
 - a 6px green dot appears at the **right end** of its source session's row (after the time label), matching the host's native completion dot;
 - at the same moment, the same dot appears next to the **Side** entry in the header; the two always agree.
 
-Click either dot to open (or reopen) that side chat and mark it read; both dots clear together. With several finished side chats on one source session, each click clears the most recent one. Only a normal completion lights: failed, cancelled, or archived side chats stay quiet. The dot at the row's **left** end belongs to DSH's own main-conversation unread state and is not touched here.
+**Each side chat is acknowledged on its own:** once the right sidebar is expanded and a side chat is actually shown in it (the selected tab; every visible pane in a split layout counts), that side chat is considered seen and becomes read immediately — no dot click needed. A tab sitting in the background, or a collapsed sidebar, does not count. The dot stays lit while any unread finished side chat remains; **it disappears only after every side chat has been read**. With two unread chats, reading #1 keeps the dot; reading #2 as well clears it at once.
+
+Clicking either dot also opens (or reopens) the most recently finished unread side chat and marks it read. If another unread chat remains, the dot stays; it clears only when all are read. A side chat that finishes while it is on screen is considered read immediately and leaves no dot. Only a normal completion lights: failed, cancelled, or archived side chats stay quiet. The dot at the row's **left** end belongs to DSH's own main-conversation unread state and is not touched here.
 
 On a hover-capable device, DSH replaces the row's resting trailing time/dot with the row's action buttons while the row is hovered. The same dot appears in that hover action strip (after the `…` button) and remains clickable. Touch devices have no hover state, so the trailing dot can be tapped directly.
 
@@ -101,7 +103,7 @@ On a hover-capable device, DSH replaces the row's resting trailing time/dot with
 | Picking up after a reload | Side-chat messages and the inherited-context section persist. If the sidebar is not restored, reopen through `/side`. |
 | Keeping the session list focused | Side chats stay out of the list and search until saved as regular sessions. |
 | A conversation worth keeping | Save it as a regular session and continue later. |
-| A finished side chat you missed | A green dot appears at the source row's right end and next to the header's **Side** entry; click it to open that chat and mark it read. |
+| A finished side chat you missed | A green dot appears at the source row's right end and next to the header's **Side** entry; showing that chat in the expanded sidebar or clicking the dot marks it read, and the dot clears once all are read. |
 
 Before the first send, newly recorded mainline messages are inherited in their native form, with unfinished output added as a progress snapshot. Drafts with attachments, native references, annotations or handbacks, and side chats with their own commands or content, keep their original session and snapshot path to preserve content and settings. Actual cache hits depend on the model service; new questions, uncached output, model changes and compaction can still cause misses.
 

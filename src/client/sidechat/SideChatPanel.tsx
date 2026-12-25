@@ -23,6 +23,7 @@ import type { AnnotationStore } from '../annotations/model.ts'
 import { registerSubmissionExtras } from '../annotations/submissionExtras.ts'
 import { addReply, finalReplies, isReplyAdded, type RenderConversation, type SideConversation } from './NativeConversation.tsx'
 import { showToast } from './toast.tsx'
+import { isUnreadCompletion, markSideChatRead, markSideChatSeen } from './completion.ts'
 import { t } from '../locales.ts'
 import { useLocaleTick } from '../locale-tick.ts'
 import css from './sidechat.module.css'
@@ -158,7 +159,18 @@ export function SideChatPanel(props: TabComponentProps & { signal?: AbortSignal;
   const parent = meta.parentSessionId ? ctx.sessions.binding(meta.parentSessionId)?.session : undefined
   const parentSnapshot = useSyncExternalStore(useCallback(notify => parent?.subscribe(notify) ?? NOOP_UNSUBSCRIBE, [parent]), () => parent?.getSnapshot() ?? null)
   const status = sessionStatusSource(ctx)
-  const parentPending = useSyncExternalStore(useCallback(notify => status?.subscribe(notify) ?? NOOP_UNSUBSCRIBE, [status]), () => status?.getSnapshot().get(meta.parentSessionId ?? scope.sessionId)?.pendingInteraction != null)
+  const statusSnapshot = useSyncExternalStore(useCallback(notify => status?.subscribe(notify) ?? NOOP_UNSUBSCRIBE, [status]), () => status?.getSnapshot())
+  const parentPending = statusSnapshot?.get(meta.parentSessionId ?? scope.sessionId)?.pendingInteraction != null
+  const completionUnread = childId !== undefined && isUnreadCompletion(statusSnapshot?.get(childId))
+  const childUpdatedAt = childId === undefined ? undefined : list.byId?.[childId]?.updatedAt
+  useEffect(() => {
+    if (!visible || childId === undefined || !completionUnread) return
+    // Seeing this side chat in an expanded / floating panel is enough to read
+    // it. Each child is acknowledged by itself; the dots disappear only after
+    // every unread side chat of the source Session has been acknowledged.
+    markSideChatSeen(childId, childUpdatedAt ?? 0)
+    markSideChatRead(ctx, childId)
+  }, [visible, childId, completionUnread, childUpdatedAt, ctx])
   const [loadingReplies, setLoadingReplies] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string>()

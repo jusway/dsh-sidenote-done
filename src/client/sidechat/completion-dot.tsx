@@ -2,7 +2,9 @@
  * The two completion-unread dots: the source Session row's trailing seat and
  * the conversation header utilities, in that order. Both read the same
  * finished-side-chat derivation and share one acknowledgement, so they light
- * and clear together.
+ * and clear together. A dot click acknowledges the newest unread chat; in
+ * addition, SideChatPanel acknowledges each chat as soon as its panel is
+ * actually displayed (expanded sidebar or floating), without a click.
  */
 import { useMemo, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
