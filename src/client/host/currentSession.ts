@@ -13,6 +13,11 @@ export function currentSessionIdOf(ctx: Context): string {
   } catch {
     // 落 DOM 源。
   }
+  return renderedConversationSessionId()
+}
+
+/** What the rendered Conversation view itself reports; '' until it renders one. */
+export function renderedConversationSessionId(): string {
   if (typeof document === 'undefined') return ''
   return document.querySelector<HTMLElement>('[data-conversation-session]')?.dataset.conversationSession ?? ''
 }

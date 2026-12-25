@@ -15,7 +15,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# A native Windows Node cannot require a Git Bash `/c/...` path embedded in
+# `node -p` below; prefer the Windows-form cwd there and keep POSIX elsewhere.
+ROOT="$(cd "$SCRIPT_DIR/.." && (pwd -W 2>/dev/null || pwd))"
 
 DSH_CMD="${DSH_CMD:-dsh}"
 PORT="${PORT:-0}"
@@ -50,7 +52,9 @@ if [ -z "$TARBALL" ]; then
   TARBALL="$ROOT/dsh-sidenote-$VERSION.tgz"
 fi
 [ -n "$TARBALL" ] && [ -f "$TARBALL" ] || die "找不到 tarball——先运行 pnpm build && pnpm pack"
-export TARBALL="$(cd "$(dirname "$TARBALL")" && pwd)/$(basename "$TARBALL")"
+# The host's `plugin add file:...` argument is read by native Windows Node;
+# a Git Bash `/c/...` path would become `C:\\c\\...`. Use the Windows-form cwd.
+export TARBALL="$(cd "$(dirname "$TARBALL")" && (pwd -W 2>/dev/null || pwd))/$(basename "$TARBALL")"
 say "tarball: $TARBALL"
 
 SCRATCH="${DSH_HOME_BASE:-$(mktemp -d /tmp/dsh-sidenote-e2e.XXXXXX)}"
@@ -311,7 +315,7 @@ else
 fi
 specs+=(native-service.e2e.ts)
 if [ -n "$SMOKE" ]; then specs+=(cache-prefix.e2e.ts visibility.e2e.ts document-quotes.e2e.ts); fi
-specs=(header-style.e2e.ts "${specs[@]}")
+specs=(header-style.e2e.ts completion-dot.e2e.ts "${specs[@]}")
 if [ -z "$SMOKE" ]; then specs+=(cache-prefix.e2e.ts cache-handoff.e2e.ts copy-session-id.e2e.ts); fi
 DSH_E2E_URL="$URL" DSH_E2E_WORKSPACE="$WORKSPACE_DIR" DSH_E2E_SEED_SESSION="$SEED_SESSION_ID" DSH_E2E_HOME="$DSH_HOME" \
 DSH_E2E_HOST_COMMAND="$DSH_CMD" DSH_E2E_SERVER_PID_FILE="$SCRATCH/server.pid" DSH_E2E_SERVER_LOG="$WEB_LOG" \

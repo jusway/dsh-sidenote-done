@@ -113,7 +113,14 @@ export async function loadForkBoundary(session: SessionFace | undefined): Promis
   }
 }
 
-type SessionStatusSnapshot = ReadonlyMap<string, { running?: boolean; pendingInteraction?: unknown }>
+type SessionStatusSnapshot = ReadonlyMap<string, {
+  running?: boolean
+  pendingInteraction?: unknown
+  /** A normally finished turn the Host still considers unread. */
+  completionUnread?: boolean
+  /** That unread completion ended in a failed turn; the reminder stays quiet. */
+  completionFailed?: boolean
+}>
 type SessionStatusSource = ObservableSnapshot<SessionStatusSnapshot>
 const sessionStatusSources = new WeakMap<Context, SessionStatusSource>()
 const EMPTY_SESSION_STATUS: SessionStatusSnapshot = new Map()

@@ -14,6 +14,7 @@ import { registerSideCommand } from './slash.ts'
 import { registerSideChatReferenceSource } from './referenceSource.ts'
 import { registerToastHost } from './toast.tsx'
 import { registerCompletionNotify } from './notify.ts'
+import { registerCompletionDots } from './completion-dot.tsx'
 
 export function registerSideChat(ctx: Context, reflow: ReflowStore, annotations: AnnotationStore, preferences: SidenotePreferences): void {
   registerSessionStatusSource(ctx)
@@ -40,4 +41,6 @@ export function registerSideChat(ctx: Context, reflow: ReflowStore, annotations:
   registerToastHost(ctx)
   // 完成通知（WI-03）：侧聊 running 翻转 → toast。
   registerCompletionNotify(ctx)
+  // 完成未读绿点：来源会话行右端 + 会话顶栏（同一份未读推导）。
+  registerCompletionDots(ctx)
 }

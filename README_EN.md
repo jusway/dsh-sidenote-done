@@ -27,19 +27,25 @@
 
 <p align="center"><sub>dsh-sidenote 0.7.6 · DSH 0.2.1-rc.2 · DeepSeek V4.1 Flash · Recorded live</sub></p>
 
+> **This repository is a fork of [`g-yixuan/dsh-sidenote`](https://github.com/g-yixuan/dsh-sidenote).** It contains the full upstream 0.8.13 source and features, plus the "side chat done dot": when a side chat finishes normally and is still unread, a matching green dot appears at the right end of the source session row and next to the header's **Side** button. Click either dot to open that side chat and mark it read. Do not install upstream `dsh-sidenote` alongside this fork — they are two copies of the same plugin.
+
 ## Install
 
-With DSH already installed, run:
+This repository is the complete plugin; it does not require a separate upstream `dsh-sidenote` installation. Clone it to a stable directory, then add that directory in **Plugins** → **Add plugin**:
 
-```bash
-dsh plugin --profile web add dsh-sidenote
+```powershell
+git clone https://github.com/jusway/dsh-sidenote-done.git "$env:USERPROFILE\dsh-plugins\dsh-sidenote-done"
 ```
+
+If the plugin page still lists upstream `dsh-sidenote` or the older companion plugin "Side chat done dot" (`@local/dsh-sidenote-done`), remove or disable them before enabling this fork.
 
 Open DSH Web and click **Side** in the session header, or select a passage in a reply. You can also open a side chat with `/side` and switch focus between main and side inputs with `Alt+S`.
 
 Install on **DSH 0.3.x**, including alpha, beta, RC and stable builds. Requires Node.js `^24.22.3 || >=26.13.1`. Full Web validation targets 0.3.0-rc.1. Version 0.3.0-alpha.1 passed basic checks. Pin `dsh-sidenote@0.8.12` on 0.2.2 and `0.8.2` on 0.2.1. See the [compatibility policy](docs/compatibility_EN.md).
 
 The source build also targets the exact `0.2.3-alpha.4` core in DSH NEXT 2.0.26-next. The published 0.8.13 package does not include this change.
+
+The fork's completion-dot flow is additionally validated on **DSH 0.3.0-rc.4** by a real-host automated test (`tests/e2e/completion-dot.e2e.ts`).
 
 ## One task. Room to explore.
 
@@ -60,6 +66,17 @@ Click the **Bring back to main conversation** icon on the right of a side reply�
 Single and full reflows include each question’s selected text, notes and document excerpts, even when the message has no other text. The question omits the main conversation progress snapshot and earlier reflows.
 
 Copy the session ID from the side-chat toolbar to reference that side chat with native `@` mentions in other conversations.
+
+### A finished side chat leaves a clickable green dot
+
+When a side chat finishes normally and its result has not been acknowledged yet:
+
+- a 6px green dot appears at the **right end** of its source session's row (after the time label), matching the host's native completion dot;
+- at the same moment, the same dot appears next to the **Side** entry in the header; the two always agree.
+
+Click either dot to open (or reopen) that side chat and mark it read; both dots clear together. With several finished side chats on one source session, each click clears the most recent one. Only a normal completion lights: failed, cancelled, or archived side chats stay quiet. The dot at the row's **left** end belongs to DSH's own main-conversation unread state and is not touched here.
+
+On a hover-capable device, DSH replaces the row's resting trailing time/dot with the row's action buttons while the row is hovered. The same dot appears in that hover action strip (after the `…` button) and remains clickable. Touch devices have no hover state, so the trailing dot can be tapped directly.
 
 ## See it in action
 
@@ -84,6 +101,7 @@ Copy the session ID from the side-chat toolbar to reference that side chat with 
 | Picking up after a reload | Side-chat messages and the inherited-context section persist. If the sidebar is not restored, reopen through `/side`. |
 | Keeping the session list focused | Side chats stay out of the list and search until saved as regular sessions. |
 | A conversation worth keeping | Save it as a regular session and continue later. |
+| A finished side chat you missed | A green dot appears at the source row's right end and next to the header's **Side** entry; click it to open that chat and mark it read. |
 
 Before the first send, newly recorded mainline messages are inherited in their native form, with unfinished output added as a progress snapshot. Drafts with attachments, native references, annotations or handbacks, and side chats with their own commands or content, keep their original session and snapshot path to preserve content and settings. Actual cache hits depend on the model service; new questions, uncached output, model changes and compaction can still cause misses.
 

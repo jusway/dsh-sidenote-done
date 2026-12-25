@@ -337,6 +337,7 @@ export interface SessionListSnapshot {
     cwd?: string
     origin?: string
     parentId?: string
+    title?: string
     displayTitle?: string
     updatedAt?: number
     retainedBy?: Record<string, number>
@@ -403,6 +404,8 @@ export interface SlotRegisterOptions {
  */
 export type KnownSlotKey =
   | 'sidebar.workspaces'
+  | 'sidebar.session.row.trailing'
+  | 'sidebar.workspaces.session.row.action'
   | 'conversation.input.dock'
   | 'conversation.input.overlay'
   | 'conversation.session.header.utilities'
@@ -548,6 +551,8 @@ export interface SidebarRightService {
   isExpanded(): boolean
   toggleExpanded(): void
   focus(tabId: string): void
+  /** The Session on screen whose sidebar layout is mounted; absent on older hosts. */
+  readonly mounted?: ObservableSnapshot<string | undefined>
   active?(): Pick<NativeTabRecord, 'id' | 'kind' | 'title' | 'contentId'> | undefined
   tabsIn?(sessionId: string): readonly Pick<NativeTabRecord, 'id' | 'kind' | 'title' | 'contentId'>[]
 }
