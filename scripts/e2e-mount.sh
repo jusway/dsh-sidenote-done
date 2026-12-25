@@ -15,7 +15,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+# A native Windows Node cannot require a Git Bash `/c/...` path embedded in
+# `node -p` below; prefer the Windows-form cwd there and keep POSIX elsewhere.
+ROOT="$(cd "$SCRIPT_DIR/.." && (pwd -W 2>/dev/null || pwd))"
 
 DSH_CMD="${DSH_CMD:-dsh}"
 PORT="${PORT:-0}"
@@ -50,7 +52,9 @@ if [ -z "$TARBALL" ]; then
   TARBALL="$ROOT/dsh-sidenote-$VERSION.tgz"
 fi
 [ -n "$TARBALL" ] && [ -f "$TARBALL" ] || die "找不到 tarball——先运行 pnpm build && pnpm pack"
-export TARBALL="$(cd "$(dirname "$TARBALL")" && pwd)/$(basename "$TARBALL")"
+# The host's `plugin add file:...` argument is read by native Windows Node;
+# a Git Bash `/c/...` path would become `C:\\c\\...`. Use the Windows-form cwd.
+export TARBALL="$(cd "$(dirname "$TARBALL")" && (pwd -W 2>/dev/null || pwd))/$(basename "$TARBALL")"
 say "tarball: $TARBALL"
 
 SCRATCH="${DSH_HOME_BASE:-$(mktemp -d /tmp/dsh-sidenote-e2e.XXXXXX)}"
