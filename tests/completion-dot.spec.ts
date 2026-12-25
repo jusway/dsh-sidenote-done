@@ -7,6 +7,7 @@ import { writeSideChatMeta } from '../src/client/sidechat/metaStore.ts'
 import { clearCompletionReveals, openFinishedSideChat, sessionSettled } from '../src/client/sidechat/completion-reveal.ts'
 import {
   finishedSideChats,
+  isUnreadCompletion,
   markSideChatRead,
   markSideChatSeen,
   sideChatTitle,
@@ -59,6 +60,14 @@ describe('completion derivation', () => {
   it('keeps normally completed, unread, non-archived side chats newest first', () => {
     const finished = finishedSideChats(sideChildren(list, 'parent'), statuses, new Set(['archived']))
     expect(finished.map(row => row.id)).toEqual(['newer', 'older'])
+  })
+
+  it('only a normal unread completion counts', () => {
+    expect(isUnreadCompletion(undefined)).toBe(false)
+    expect(isUnreadCompletion({})).toBe(false)
+    expect(isUnreadCompletion({ completionUnread: false })).toBe(false)
+    expect(isUnreadCompletion({ completionUnread: true })).toBe(true)
+    expect(isUnreadCompletion({ completionUnread: true, completionFailed: true })).toBe(false)
   })
 
   it('a local acknowledgement hides the dot until updatedAt moves forward', () => {

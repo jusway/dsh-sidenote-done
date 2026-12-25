@@ -36,7 +36,9 @@ Hidden side chats remain runnable. Reopen them from the recently closed entries 
 
 ### Completion reminders
 
-When a side chat finishes normally and its result has not been acknowledged yet, a matching green dot appears at the **right end** of its source session's row and next to the **Side** entry in the conversation header. Both surfaces read the same state and always agree. Click either one to open (or reopen) that side chat and mark it read; both dots clear together. With several finished side chats on one source session, each click clears the most recent one.
+When a side chat finishes normally and its result has not been seen yet, a matching green dot appears at the **right end** of its source session's row and next to the **Side** entry in the conversation header. Both surfaces read the same state and always agree.
+
+**Read state is tracked per side chat.** Once the right sidebar is expanded and a side chat is actually shown (the selected tab; every visible pane in a split layout counts), that chat is seen and becomes read immediately, with no click required. A tab sitting in the background, a collapsed sidebar, or another main session being on screen does not count. The dot stays lit while any unread chat remains; **it clears only after every side chat has been read**. With two unread chats, reading #1 keeps the dot; reading #2 clears it at once. Clicking either dot opens (or reopens) the most recently finished chat and marks it read. A side chat that finishes while it is on screen is marked read immediately and leaves no dot.
 
 Only a normal completion lights: failed, cancelled, or archived side chats stay quiet, and so does a side chat whose source session is archived. A running side chat shows only its running state. The dot at the row's **left** end remains DSH's own main-conversation unread state and is not changed here.
 

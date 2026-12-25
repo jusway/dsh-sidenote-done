@@ -5,9 +5,11 @@
  *
  * A side chat is a Session whose durable origin is 'side' and whose parentId
  * is its source Session. Only a normally finished, still unread side chat
- * counts. The local acknowledgement is the same fallback the earlier external
- * plugin used: it keeps a dot from sticking when the Host mark is rejected,
- * while a genuinely newer completion (updatedAt moves forward) lights it again.
+ * counts. A side chat is acknowledged when its dot is clicked or when its
+ * panel is actually shown in the expanded right sidebar. The local
+ * acknowledgement is the same fallback the earlier external plugin used: it
+ * keeps a dot from sticking when the Host mark is rejected, while a genuinely
+ * newer completion (updatedAt moves forward) lights it again.
  */
 import type { Context, SessionListSnapshot } from '../host/contracts.ts'
 
@@ -21,6 +23,11 @@ export interface CompletionRow {
 export interface CompletionStatus {
   readonly completionUnread?: boolean
   readonly completionFailed?: boolean
+}
+
+/** A normally finished turn that still counts as unread (failed turns stay quiet). */
+export function isUnreadCompletion(status: CompletionStatus | undefined): boolean {
+  return status?.completionUnread === true && status.completionFailed !== true
 }
 
 const EMPTY_ROWS: readonly CompletionRow[] = Object.freeze([])
@@ -100,7 +107,7 @@ export function finishedSideChats(
     if (archived.has(row.id)) continue
     const status = statuses?.get(row.id)
     // Only a normal completion: a failed or cancelled turn stays quiet.
-    if (status === undefined || status.completionUnread !== true || status.completionFailed === true) continue
+    if (!isUnreadCompletion(status)) continue
     const seen = seenAt(row.id)
     if (seen !== undefined && (row.updatedAt ?? 0) <= seen) continue
     finished.push(row)
